@@ -6,7 +6,7 @@ Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 
 import nox
 
-python_versions = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+python_versions = nox.project.python_versions(nox.project.load_toml("pyproject.toml"))
 
 
 @nox.session(python=python_versions, venv_backend="uv")
@@ -16,7 +16,8 @@ def test_supported_python_version(session: nox.Session) -> None:
         "uv",
         "sync",
         "--quiet",
+        "--locked",
         f"--python={session.virtualenv.location}",
         env={"UV_PROJECT_ENVIRONMENT": session.virtualenv.location},
     )
-    session.run("pytest")
+    session.run("pytest", *session.posargs)

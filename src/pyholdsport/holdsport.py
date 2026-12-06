@@ -29,14 +29,14 @@ class Holdsport:
         """Initialization of the Holdsport object.
 
         Args:
-            holdsport_username (str | None): The Holdsport login username. If not specified environment variable
-                HOLDSPORT_USERNAME will be used. If neither are set, an exception will be raised.
-            holdsport_password (str | None): The Holdsport login password. If not specified environment variable
-                HOLDSPORT_PASSWORD will be used. If neither are set, an exception will be raised.
-            timeout (float): The timeout in seconds for requests. Only used when `client` is not provided.
+            holdsport_username: The Holdsport login username. If not specified environment variable
+                HOLDSPORT_USERNAME will be used. If neither are set, an exception will be raised. Defaults to None.
+            holdsport_password: The Holdsport login password. If not specified environment variable
+                HOLDSPORT_PASSWORD will be used. If neither are set, an exception will be raised. Defaults to None.
+            timeout: The timeout in seconds for requests. Only used when `client` is not provided.
                 Defaults to 30.0.
-            client (httpx2.Client | None): The httpx2 client to use for requests. If not provided, a client is
-                created using `timeout`. A provided client must be closed by its caller.
+            client: The httpx2 client to use for requests. If not provided, a client is
+                created using `timeout`. A provided client must be closed by its caller. Defaults to None.
         """
         self.api_base_url = "https://api.holdsport.dk/v1"
         self.auth = self._set_auth_credentials(holdsport_username, holdsport_password)
@@ -77,7 +77,7 @@ class Holdsport:
         """Return a list of HoldsportTeam objects the user is member of.
 
         Returns:
-            list[HoldsportTeam]: List of teams the user is member of.
+            List of teams the user is member of.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.
@@ -92,10 +92,10 @@ class Holdsport:
         """Return a list of HoldsportMember objects for the requested team.
 
         Args:
-            team_id (int): The id of the team.
+            team_id: The id of the team.
 
         Returns:
-            list[HoldsportMember]: List of members in the requested team.
+            List of members in the requested team.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.
@@ -110,11 +110,11 @@ class Holdsport:
         """Return a HoldsportMember object for the requested team and member id.
 
         Args:
-            team_id (int): The id of the team.
-            member_id (int): The id of the member.
+            team_id: The id of the team.
+            member_id: The id of the member.
 
         Returns:
-            HoldsportMember | None: The requested member, or None if the API returns no member data.
+            The requested member, or None if the API returns no member data.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.
@@ -137,15 +137,15 @@ class Holdsport:
         """Return a list of HoldsportActivity objects for the requested team.
 
         Args:
-            team_id (int): The id of the team.
-            date (str | None): The inclusive starting date to query activities from, in YYYY-MM-DD format.
-                If not defined today is used.
-            page (int, optional): The page number to query. Defaults to 1. API default is 1.
-            per_page (int, optional): The number of activities to query. Defaults to 20.
+            team_id: The id of the team.
+            date: The inclusive starting date to query activities from, in YYYY-MM-DD format.
+                If not defined today is used. Defaults to None.
+            page: The page number to query. Defaults to 1. API default is 1.
+            per_page: The number of activities to query. Defaults to 20.
                 API default is 20, maximum is 50.
 
         Returns:
-            list[HoldsportActivity]: List of activities in the requested team.
+            List of activities in the requested team.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.
@@ -163,11 +163,11 @@ class Holdsport:
         """Return a HoldsportActivity object for the requested team and activity id.
 
         Args:
-            team_id (int): The id of the team.
-            activity_id (int): The id of the activity.
+            team_id: The id of the team.
+            activity_id: The id of the activity.
 
         Returns:
-            HoldsportActivity | None: The requested activity, or None if the API returns no activity data.
+            The requested activity, or None if the API returns no activity data.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.
@@ -187,10 +187,10 @@ class Holdsport:
         an activity's embedded `activities_users` list. It is not a complete team roster.
 
         Args:
-            activity_id (int): The id of the activity.
+            activity_id: The id of the activity.
 
         Returns:
-            list[HoldsportActivitiesUser]: List of users in the requested activity.
+            List of users in the requested activity.
 
         Raises:
             httpx2.HTTPStatusError: If the request fails.

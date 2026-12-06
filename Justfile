@@ -9,8 +9,6 @@ clean:
         .coverage \
         .nox \
         .pytest_cache \
-        coverage.xml \
-        htmlcov \
         megalinter-reports \
         .venv
     find . -type f -name ".DS_Store" -delete
@@ -43,17 +41,17 @@ test *args:
 
 [group("qa")]
 test-all-python:
-    uv run nox
+    uv run nox --error-on-missing-interpreters
 
 [group("qa")]
 coverage:
-    uv run coverage run --source=tests,pyholdsport --module pytest
+    uv run coverage run --module pytest
 
     uv run coverage report --include='tests/*' --fail-under=100 --show-missing
 
     uv run coverage report --include='src/pyholdsport/*' --show-missing
-    uv run coverage xml --include='src/pyholdsport/*' -o .artifacts/coverage.xml
-    uv run coverage html --include='src/pyholdsport/*' -d .artifacts/htmlcov
+    uv run coverage xml --include='src/pyholdsport/*'
+    uv run coverage html --include='src/pyholdsport/*'
 
 [group("qa")]
 check-all: lint type test-all-python coverage
