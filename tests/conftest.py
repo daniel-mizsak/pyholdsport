@@ -9,7 +9,7 @@ from collections.abc import Iterator
 import httpx2
 import pytest
 
-from pyholdsport.holdsport import Holdsport
+from pyholdsport import Holdsport
 from tests.http_mock import HTTPMock
 
 

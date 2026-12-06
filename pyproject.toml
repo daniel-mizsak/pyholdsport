@@ -8,6 +8,15 @@
   license = "MIT"
   license-files = ["LICENSE"]
   authors = [{ name = "Daniel Mizsak", email = "daniel@mizsak.com" }]
+  classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+  ]
   dependencies = ["httpx2>=2.13.0", "pydantic>=2.12.5"]
 
   [project.urls]
@@ -17,14 +26,14 @@
 
 [dependency-groups]
   dev = [
-    "coverage==7.17.0",
+    "coverage==7.17.5",
     "nox==2026.10.20",
-    "prek==0.5.9",
+    "prek==0.5.12",
     "pytest==9.2.0",
-    "ruff==0.17.3",
-    "ty==0.0.95",
+    "ruff==0.17.6",
+    "ty==0.0.113",
   ]
-  docs = ["mkdocstrings-python==2.0.10", "zensical==0.0.74"]
+  docs = ["mkdocstrings-python==2.0.11", "zensical==0.1.4"]
 
 # Build System
 [build-system]
@@ -32,6 +41,24 @@
   build-backend = "uv_build"
 
 # Tools
+# Coverage
+[tool.coverage.run]
+  branch = true
+  source = ["tests", "pyholdsport"]
+
+[tool.coverage.html]
+  directory = ".artifacts/htmlcov"
+
+[tool.coverage.xml]
+  output = ".artifacts/coverage.xml"
+
+# Pytest
+[tool.pytest]
+  addopts = ["--import-mode=importlib"]
+  filterwarnings = ["error"]
+  strict = true
+  testpaths = ["tests"]
+
 # Uv
 [tool.uv]
   exclude-newer = "1 week"

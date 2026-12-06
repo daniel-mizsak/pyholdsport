@@ -38,6 +38,7 @@ jobs:
     needs: ci
     environment:
       name: pypi
+      url: https://pypi.org/p/pyholdsport
     runs-on: ubuntu-latest
     permissions:
       id-token: write

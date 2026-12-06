@@ -7,7 +7,7 @@ Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 import httpx2
 import pytest
 
-from pyholdsport.holdsport import Holdsport
+from pyholdsport import Holdsport
 
 
 def test_set_auth_credentials__input_arguments() -> None:
