@@ -8,8 +8,8 @@ from importlib.metadata import PackageNotFoundError, version
 
 from pyholdsport.holdsport import Holdsport
 from pyholdsport.models import (
-    HoldsportActivitiesUser,
     HoldsportActivity,
+    HoldsportActivityUser,
     HoldsportActivityUserStatus,
     HoldsportAddress,
     HoldsportMember,
@@ -25,8 +25,8 @@ except PackageNotFoundError:
 
 __all__ = [
     "Holdsport",
-    "HoldsportActivitiesUser",
     "HoldsportActivity",
+    "HoldsportActivityUser",
     "HoldsportActivityUserStatus",
     "HoldsportAddress",
     "HoldsportMember",

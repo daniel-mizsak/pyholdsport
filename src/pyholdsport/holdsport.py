@@ -12,7 +12,7 @@ from typing import Self
 
 import httpx2
 
-from pyholdsport.models import HoldsportActivitiesUser, HoldsportActivity, HoldsportMember, HoldsportTeam
+from pyholdsport.models import HoldsportActivity, HoldsportActivityUser, HoldsportMember, HoldsportTeam
 
 
 class Holdsport:
@@ -180,11 +180,11 @@ class Holdsport:
             return None
         return HoldsportActivity.model_validate(response_dict)
 
-    def get_activities_users(self, activity_id: int) -> list[HoldsportActivitiesUser]:
-        """Return a list of HoldsportActivitiesUser objects for the requested activity.
+    def get_activity_users(self, activity_id: int) -> list[HoldsportActivityUser]:
+        """Return a list of HoldsportActivityUser objects for the requested activity.
 
         This endpoint omits nonresponders that may appear with Unknown status in
-        an activity's embedded `activities_users` list. It is not a complete team roster.
+        an activity's embedded `activity_users` list. It is not a complete team roster.
 
         Args:
             activity_id: The id of the activity.
@@ -199,4 +199,4 @@ class Holdsport:
         response = self._client.get(url, headers=self.headers, auth=self.auth)
         response.raise_for_status()
         response_dict = response.json()
-        return [HoldsportActivitiesUser.model_validate(response_entry) for response_entry in response_dict]
+        return [HoldsportActivityUser.model_validate(response_entry) for response_entry in response_dict]

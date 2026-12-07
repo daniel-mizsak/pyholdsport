@@ -51,10 +51,10 @@ with Holdsport("username", "password") as holdsport:
             coach_ids.add(member.id)
 
     coaches_attending: list[str] = []
-    activities_users = holdsport.get_activities_users(
+    activity_users = holdsport.get_activity_users(
         activity_id=activity_id,
     )
-    for user in activities_users:
+    for user in activity_users:
         if user.status_code is not HoldsportActivityUserStatus.ATTENDING:
             continue
         if user.user_id not in coach_ids:

@@ -1,5 +1,5 @@
 """
-Tests for the get_activities_users method.
+Tests for the get_activity_users method.
 
 Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 """
@@ -8,11 +8,11 @@ import httpx2
 import pytest
 from pydantic import ValidationError
 
-from pyholdsport import Holdsport, HoldsportActivitiesUser, HoldsportActivityUserStatus
+from pyholdsport import Holdsport, HoldsportActivityUser, HoldsportActivityUserStatus
 from tests.http_mock import HTTPMock
 
 
-def test_get_activities_users__invalid_authentication(
+def test_get_activity_users__invalid_authentication(
     http_mock: HTTPMock,
     activity_id: int,
     holdsport: Holdsport,
@@ -24,10 +24,10 @@ def test_get_activities_users__invalid_authentication(
     )
 
     with pytest.raises(httpx2.HTTPStatusError):
-        holdsport.get_activities_users(activity_id=activity_id)
+        holdsport.get_activity_users(activity_id=activity_id)
 
 
-def test_get_activities_users__malformed_response(
+def test_get_activity_users__malformed_response(
     http_mock: HTTPMock,
     activity_id: int,
     holdsport: Holdsport,
@@ -51,7 +51,7 @@ def test_get_activities_users__malformed_response(
     )
 
     with pytest.raises(ValidationError) as exception_info:
-        holdsport.get_activities_users(activity_id=activity_id)
+        holdsport.get_activity_users(activity_id=activity_id)
 
     errors = exception_info.value.errors()
     assert len(errors) == 6
@@ -67,7 +67,7 @@ def test_get_activities_users__malformed_response(
     }
 
 
-def test_get_activities_users(
+def test_get_activity_users(
     http_mock: HTTPMock,
     activity_id: int,
     holdsport: Holdsport,
@@ -97,8 +97,8 @@ def test_get_activities_users(
             ],
         ),
     )
-    expected_activities_users = [
-        HoldsportActivitiesUser(
+    expected_activity_users = [
+        HoldsportActivityUser(
             id=1,
             name="name",
             status="status",
@@ -106,7 +106,7 @@ def test_get_activities_users(
             updated_at="updated_at",
             user_id=1,
         ),
-        HoldsportActivitiesUser(
+        HoldsportActivityUser(
             id=2,
             name="name",
             status="status",
@@ -116,8 +116,8 @@ def test_get_activities_users(
         ),
     ]
 
-    activities_users = holdsport.get_activities_users(activity_id=activity_id)
-    assert activities_users == expected_activities_users
+    activity_users = holdsport.get_activity_users(activity_id=activity_id)
+    assert activity_users == expected_activity_users
 
 
 @pytest.mark.parametrize(
@@ -130,7 +130,7 @@ def test_get_activities_users(
         (5, "Unknown", HoldsportActivityUserStatus.UNKNOWN),
     ],
 )
-def test_get_activities_users__supported_attendance_statuses(
+def test_get_activity_users__supported_attendance_statuses(
     http_mock: HTTPMock,
     activity_id: int,
     holdsport: Holdsport,
@@ -164,7 +164,7 @@ def test_get_activities_users__supported_attendance_statuses(
         ),
     )
 
-    users = holdsport.get_activities_users(activity_id=activity_id)
+    users = holdsport.get_activity_users(activity_id=activity_id)
     assert len(users) == 2
     assert users[0].status_code is expected_status
     assert users[0].status == status

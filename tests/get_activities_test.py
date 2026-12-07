@@ -8,7 +8,7 @@ import httpx2
 import pytest
 from pydantic import ValidationError
 
-from pyholdsport import Holdsport, HoldsportActivitiesUser, HoldsportActivity, HoldsportActivityUserStatus
+from pyholdsport import Holdsport, HoldsportActivity, HoldsportActivityUser, HoldsportActivityUserStatus
 from tests.http_mock import HTTPMock
 
 
@@ -136,8 +136,8 @@ def test_get_activities__single_activity(
         pickup_time="",
         status=1,
         registration_type=1,
-        activities_users=[
-            HoldsportActivitiesUser(
+        activity_users=[
+            HoldsportActivityUser(
                 id=1,
                 name="name",
                 status="status",
@@ -195,7 +195,7 @@ def test_get_activities__nested_unknown_attendance_status(
 
     activities = holdsport.get_activities(team_id=team_id)
     assert len(activities) == 1
-    users = activities[0].activities_users
+    users = activities[0].activity_users
     assert len(users) == 1
     assert users[0].status_code is HoldsportActivityUserStatus.UNKNOWN
     assert users[0].status == "Unknown"
