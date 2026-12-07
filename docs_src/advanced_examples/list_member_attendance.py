@@ -44,10 +44,10 @@ with Holdsport("username", "password") as holdsport:
             if activity.name != activity_name:
                 continue
 
-            activities_users = holdsport.get_activities_users(
+            activity_users = holdsport.get_activity_users(
                 activity_id=activity.id,
             )
-            for user in activities_users:
+            for user in activity_users:
                 if (
                     user.status_code
                     is not HoldsportActivityUserStatus.ATTENDING

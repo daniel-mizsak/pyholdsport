@@ -9,7 +9,7 @@ Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 
 from enum import IntEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class HoldsportTeam(BaseModel):
@@ -39,6 +39,8 @@ class HoldsportMember(BaseModel):
 class HoldsportActivity(BaseModel):
     """Data model for activity in Holdsport."""
 
+    model_config = ConfigDict(validate_by_name=True)
+
     id: int
     # club: str  # noqa: ERA001
     # department: str  # noqa: ERA001
@@ -54,8 +56,9 @@ class HoldsportActivity(BaseModel):
     # actions: list  # noqa: ERA001
     # action_path: str  # noqa: ERA001
     # action_method: str  # noqa: ERA001
-    activities_users: list["HoldsportActivitiesUser"] = Field(
-        description="Activity users include entries with Unknown status. This may not be a complete team roster."
+    activity_users: list["HoldsportActivityUser"] = Field(
+        validation_alias="activities_users",
+        description="Activity users include entries with Unknown status. This may not be a complete team roster.",
     )
     # ride: bool  # noqa: ERA001
     # ride_comment: str  # noqa: ERA001
@@ -75,7 +78,7 @@ class HoldsportActivityUserStatus(IntEnum):
     UNKNOWN = 5
 
 
-class HoldsportActivitiesUser(BaseModel):
+class HoldsportActivityUser(BaseModel):
     """Data model for activity user in Holdsport."""
 
     id: int

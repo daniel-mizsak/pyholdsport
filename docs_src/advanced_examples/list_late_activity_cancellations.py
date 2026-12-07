@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 from pyholdsport import (
     Holdsport,
-    HoldsportActivitiesUser,
+    HoldsportActivityUser,
     HoldsportActivityUserStatus,
 )
 
@@ -23,11 +23,11 @@ with Holdsport("username", "password") as holdsport:
     activity_start = datetime.fromisoformat(activity.starttime)
     cancellation_window_start = activity_start - timedelta(hours=2)
 
-    late_cancellations: list[HoldsportActivitiesUser] = []
-    activities_users = holdsport.get_activities_users(
+    late_cancellations: list[HoldsportActivityUser] = []
+    activity_users = holdsport.get_activity_users(
         activity_id=activity_id,
     )
-    for user in activities_users:
+    for user in activity_users:
         if user.status_code is not HoldsportActivityUserStatus.NOT_ATTENDING:
             continue
         signed_off_at = datetime.fromisoformat(user.updated_at)
