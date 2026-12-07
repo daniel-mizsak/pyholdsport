@@ -2,7 +2,7 @@
 Holdsport API client.
 
 Official API documentation:
-  - https://github.com/Holdsport/holdsport-api
+  - https://api.holdsport.dk/docs
 
 Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 """
@@ -12,7 +12,13 @@ from typing import Self
 
 import httpx2
 
-from pyholdsport.models import HoldsportActivity, HoldsportActivityUser, HoldsportMember, HoldsportTeam
+from pyholdsport.models import (
+    HoldsportActivity,
+    HoldsportActivityGuest,
+    HoldsportActivityUser,
+    HoldsportMember,
+    HoldsportTeam,
+)
 
 
 class Holdsport:
@@ -183,8 +189,8 @@ class Holdsport:
     def get_activity_users(self, activity_id: int) -> list[HoldsportActivityUser]:
         """Return a list of HoldsportActivityUser objects for the requested activity.
 
-        This endpoint omits nonresponders that may appear with Unknown status in
-        an activity's embedded `activity_users` list. It is not a complete team roster.
+        Entries depend on the activity's registration rules and the caller's permissions.
+        To list guests, use `get_activity_guests`.
 
         Args:
             activity_id: The id of the activity.
@@ -200,3 +206,23 @@ class Holdsport:
         response.raise_for_status()
         response_dict = response.json()
         return [HoldsportActivityUser.model_validate(response_entry) for response_entry in response_dict]
+
+    def get_activity_guests(self, activity_id: int) -> list[HoldsportActivityGuest]:
+        """Return a list of HoldsportActivityGuest objects for the requested activity.
+
+        Entries depend on the activity's registration rules and the caller's permissions.
+
+        Args:
+            activity_id: The id of the activity.
+
+        Returns:
+            List of guests visible to the caller.
+
+        Raises:
+            httpx2.HTTPStatusError: If the request fails.
+        """
+        url = f"{self.api_base_url}/activities/{activity_id}/guests"
+        response = self._client.get(url, headers=self.headers, auth=self.auth)
+        response.raise_for_status()
+        response_dict = response.json()
+        return [HoldsportActivityGuest.model_validate(response_entry) for response_entry in response_dict]
