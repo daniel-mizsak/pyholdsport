@@ -10,6 +10,8 @@ The models expose a subset of the API response fields. Unmodeled fields are igno
 
 ::: pyholdsport.HoldsportActivityUser
 
+::: pyholdsport.HoldsportActivityGuest
+
 ::: pyholdsport.HoldsportActivityUserStatus
 
 ::: pyholdsport.HoldsportRole

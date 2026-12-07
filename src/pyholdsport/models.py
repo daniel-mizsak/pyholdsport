@@ -1,8 +1,8 @@
 """
 Models for Holdsport API responses.
 
-Should be based on Holdsport OpenAPI, but the document was not up-to-date:
-  - https://github.com/Holdsport/holdsport-api/blob/master/openapi.yml
+Official API documentation:
+  - https://api.holdsport.dk/docs
 
 Copyright (C) 2026 "Daniel Mizsak" <daniel@mizsak.com>
 """
@@ -87,6 +87,16 @@ class HoldsportActivityUser(BaseModel):
     status_code: HoldsportActivityUserStatus
     updated_at: str
     user_id: int
+
+
+class HoldsportActivityGuest(BaseModel):
+    """Data model for activity guest in Holdsport."""
+
+    id: int
+    user_id: int | None = Field(description="The id of the member who brought the guest")
+    user_name: str | None = Field(description="Name of the member who brought the guest")
+    type: str = Field(description="Guest type configured by the coach")
+    name: str | None = Field(description="Guest name, if required by the activity and entered")
 
 
 class HoldsportRole(IntEnum):
