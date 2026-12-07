@@ -12,7 +12,7 @@
   enabledManagers: ["github-actions", "pep621", "pre-commit"],
   lockFileMaintenance: {
     enabled: true,
-    schedule: ["* 0-5 1 * *"], // First day of the month before 6am.
+    schedule: ["* * 1-7 1,7 *"], // First week of January and July.
     minimumReleaseAge: null, // Handled by uv in pyproject.toml.
   },
   "pre-commit": {
@@ -20,7 +20,7 @@
   },
 
   timezone: "Europe/Copenhagen",
-  schedule: ["* 0-5 1 * *"], // First day of the month before 6am.
+  schedule: ["* * 1-7 1,7 *"], // First week of January and July.
 
   minimumReleaseAge: "7 days",
   internalChecksFilter: "strict",
@@ -57,7 +57,6 @@
       matchManagers: ["github-actions"],
       matchPackageNames: ["daniel-mizsak/workflows"],
       minimumReleaseAge: null,
-      schedule: ["* 0-5 * * *"], // Daily before 6am.
     },
     // Group pep621 dependencies in a single PR.
     {
