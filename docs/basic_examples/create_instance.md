@@ -11,8 +11,8 @@ Create a `Holdsport` instance with your **username** and **password**, and use i
 Instead of passing credentials directly, set the `HOLDSPORT_USERNAME` and `HOLDSPORT_PASSWORD` environment variables:
 
 ```bash
-export HOLDSPORT_USERNAME="username"
-export HOLDSPORT_PASSWORD="password"
+export HOLDSPORT_USERNAME="<your-username>"
+export HOLDSPORT_PASSWORD="<your-password>"
 ```
 
 ```py linenums="1"

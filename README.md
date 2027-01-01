@@ -17,11 +17,12 @@ Find the official Holdsport API documentation at [https://api.holdsport.dk/docs]
 
 ## Maintenance status
 
-Since I left Denmark and no longer actively use Holdsport, this project is in **maintenance mode**. No new features are planned. Maintenance is limited to security fixes, and maybe bug fixes or compatibility updates based on my availability.
-
-The repository remains open for bug reports and pull requests within this scope, however there is no guaranteed response or release schedule.
-
-Routine dependency updates and lock file maintenance are scheduled every six months. Scheduled CI runs monthly.
+> [!WARNING]
+> Since I left Denmark and no longer actively use Holdsport, this project is in **maintenance mode**. No new features are planned. Maintenance is limited to security fixes, and maybe bug fixes or compatibility updates based on my availability.
+>
+> The repository remains open for bug reports and pull requests within this scope, however there is no guaranteed response or release schedule.
+>
+> Routine dependency updates and lock file maintenance are scheduled every six months. Scheduled CI runs monthly.
 
 ## Getting started
 
