@@ -4,12 +4,12 @@
   site_name = "pyholdsport"
   site_description = "Unofficial Python library for interacting with Holdsport."
   site_author = "Daniel Mizsak"
-  site_url = "https://daniel-mizsak.github.io/pyholdsport"
+  site_url = "https://daniel-mizsak.github.io/pyholdsport/"
   site_dir = ".artifacts/site"
   strict = true
 
   repo_name = "pyholdsport"
-  repo_url = "https://github.com/daniel-mizsak/pyholdsport"
+  repo_url = "https://github.com/daniel-mizsak/pyholdsport/"
 
   nav = [
     { "Getting started" = [
@@ -38,7 +38,6 @@
 
   [project.theme]
     variant = "classic"
-    palette.primary = "orange"
     logo = "assets/logo.png"
     favicon = "assets/logo.png"
     features = [
@@ -53,6 +52,22 @@
       "search.highlight",
       "search.suggest",
     ]
+
+    # Palette toggle for light mode
+    [[project.theme.palette]]
+      media = "(prefers-color-scheme: light)"
+      primary = "orange"
+      scheme = "default"
+      toggle.icon = "lucide/sun"
+      toggle.name = "Switch to dark mode"
+
+    # Palette toggle for dark mode
+    [[project.theme.palette]]
+      media = "(prefers-color-scheme: dark)"
+      primary = "orange"
+      scheme = "slate"
+      toggle.icon = "lucide/moon"
+      toggle.name = "Switch to light mode"
 
   [project.plugins.mkdocstrings.handlers.python]
     inventories = ["https://docs.python.org/3/objects.inv"]
